@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио веб-разработчика — Ильин Никита</title>
+    <style>
+        /* Базовые стили и плавная прокрутка */
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #222;
+            line-height: 1.6;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 60px 0; border-bottom: 1px solid #eee; }
+
+        /* 4. Навигационное меню */
+        nav {
+            background: #1a1a2e;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 0;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: #00d4ff; }
+
+        /* Блок "Главная" и "Обо мне" */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .hero-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #ddd;
+        }
+        .hero-text { flex: 1; min-width: 280px; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #eef6ff;
+            color: #0056b3;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        /* 5. Галерея изображений (CSS Grid) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .gallery-item {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-item p { padding: 10px; margin: 0; font-weight: 500; }
+
+        /* 6. Форма обратной связи */
+        form {
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        input, textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        button {
+            padding: 12px 20px;
+            background: #1a1a2e;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        button:hover { background: #16213e; }
+
+        /* 7. Футер сайта */
+        footer {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+        footer a { color: #00d4ff; text-decoration: none; margin: 0 10px; }
+        .socials { margin: 15px 0; }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav>
+        <ul>
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#about">Обо мне</a></li>
+            <li><a href="#portfolio">Портфолио</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <!-- Главная -->
+    <section id="home">
+        <div class="container hero">
+            <!-- Замените src на путь к вашему оригинальному фото -->
+            <img src="my-photo.jpg" alt="Мое фото" class="hero-photo">
+            <div class="hero-text">
+                <div class="badge">
+                    <!-- Адаптивная SVG-графика -->
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    <span>Frontend & UI-разработка</span>
+                </div>
+                <h1>Привет! Я Никита — создаю быстрые и понятные сайты</h1>
+                <p>Помогаю локальному бизнесу, экспертам и стартапам запускать современные веб-страницы с чистым кодом и адаптацией под любые экраны.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Обо мне (текст > 300 символов) -->
+    <section id="about">
+        <div class="container">
+            <h2>Обо мне</h2>
+            <p>Я специализируюсь на верстке и доработке веб-интерфейсов. В своей работе я не ограничиваюсь стандартными шаблонами конструкторов: каждый проект вручную оптимизируется под мобильные устройства, высокую скорость загрузки и удобство пользователя. Особое внимание уделяю логике навигации, корректной работе форм обратной связи и визуальной чистоте макета. За последний год реализовал несколько учебных и коммерческих проектов: от лендингов для кофейни до персональных страниц-портфолио.</p>
+        </div>
+    </section>
+
+    <!-- Галерея / Портфолио -->
+    <section id="portfolio">
+        <div class="container">
+            <h2>Портфолио</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="work1.jpg" alt="Проект 1">
+                    <p>Лендинг для городской кофейни</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="work2.jpg" alt="Проект 2">
+                    <p>Сайт сервиса по ремонту техники</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="work3.jpg" alt="Проект 3">
+                    <p>Портфолио предметного фотографа</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма обратной связи -->
+    <section id="contacts">
+        <div class="container">
+            <h2>Связаться со мной</h2>
+            <form id="contactForm" onsubmit="return validateForm(event)">
+                <input type="text" id="name" placeholder="Ваше имя" required>
+                <input type="email" id="email" placeholder="Ваш Email (например, user@mail.ru)" required>
+                <textarea id="message" rows="4" placeholder="Ваше сообщение" required></textarea>
+                <button type="submit">Отправить сообщение</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <p>
+                Телефон: <a href="tel:+79991234567">+7 (999) 123-45-67</a> | 
+                Email: <a href="mailto:example@mail.ru">example@mail.ru</a>
+            </p>
+            <div class="socials">
+                <a href="https://vk.com" target="_blank">ВКонтакте</a>
+                <a href="https://t.me" target="_blank">Telegram</a>
+            </div>
+            <p>&copy; 2026 Ильин Никита. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        function validateForm(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            if (!email.includes('@')) {
+                alert('Ошибка: Email должен содержать символ @');
+                return false;
+            }
+            alert('Спасибо! Ваше сообщение успешно отправлено.');
+            document.getElementById('contactForm').reset();
+            return true;
+        }
+    </script>
+</body>
+</html>
